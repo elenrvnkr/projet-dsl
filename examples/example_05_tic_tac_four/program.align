@@ -1,0 +1,8 @@
+// Tic-Tac-Four
+
+game TicTacFour {
+    players 4
+    board square 5
+    placement anywhere
+    win line 3
+}
