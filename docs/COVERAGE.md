@@ -17,5 +17,6 @@
 | Condition de victoire : connection de 4 éléments | connect_four |
 | Condition de victoire : l'adversaire connecte 3 éléments | tic_tac_toe_misere |
 | Plateau carré | tic_tac_toe |
+| Swap |aucun |
 
 

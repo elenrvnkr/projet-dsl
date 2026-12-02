@@ -1,0 +1,8 @@
+// Tic-Tac-Toe
+
+game TicTacToe {
+    players 0
+    board square 0
+    placement anywhere
+    win line 0
+}
