@@ -1,0 +1,5 @@
+Tic-Tac-Toe Misere. 
+
+Deux joueurs, X et O, placent chacun leur tour un symbole dans une case vide d'une grille 3x3. 
+Le premier joueur qui parvient à aligner trois de ses symboles (horizontalement, verticalement ou diagonale) perd la partie. 
+Si la grille est remplie sans qu'aucun joueur n'ait réussie à aligner trois symboles, la partie est nulle.
