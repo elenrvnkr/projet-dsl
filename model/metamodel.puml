@@ -1,0 +1,49 @@
+classDiagram
+
+    Direction <-- Goal
+    Game *-- Goal
+
+    class Goal{
+        + kind : Goalkind
+        + length : int
+        + exact : boolean
+    }
+
+    Program *-- Game
+    class Program{
+    }
+
+    class Game{
+        + name : String 
+    }
+
+    Game *--Board
+    Game *-- Players
+    Game *-- Placement
+
+    class Board{
+      + width : int
+      + height : int
+      
+    }
+
+    class Players{
+        + count : int
+    }
+
+    Board *-- Cell
+    class Cell{
+        + col : int
+        + now:int
+        + blocked : bool
+        + occupied : bool
+    }
+    class Placement {
+        + mode : PlacementMode
+        + first turn : int
+        + next turn : int
+    }
+    class Pawns{
+      -int color
+      -canEat()
+    }
