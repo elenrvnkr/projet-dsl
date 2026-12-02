@@ -4,7 +4,7 @@
 
 ## Variations
 
-Types de variations observées sur Ludii :
+Ce qui varie :
 
 - Plateau :
   - taille (longueur, largeur, hauteur),
@@ -26,6 +26,7 @@ Types de variations observées sur Ludii :
 Variations non observées sur Ludii :
 
 à vérifier mais j'ai pas vu :
+
 - cases bloquées sur le plateau ?
 - bords reliés ???
 - pie rule ???
@@ -44,14 +45,14 @@ Variations non observées sur Ludii :
 - TicTacToe : plateau 3x3, placement libre, un pion placé par tour, 2 joueurs, faire une ligne de 3
 - MisereTicTacToe : plateau 3x3, placement libre, un pion placé par tour, 2 joueurs, éviter une ligne de 3
 - ConnectFour : plateau 7x6, placement selon la gravité, un pion placé par tour, 2 joueurs, faire une ligne de 4
-- Connect6 : 	plateau 19x19, placement libre, un ou deux pions placés par tour, 2 joueurs, faire une ligne de 6
-- TicTacMo : 	plateau 3x3, placement libre, un pion placé par tour, 3 joueurs, faire une ligne de 3
+- Connect6 : plateau 19x19, placement libre, un ou deux pions placés par tour, 2 joueurs, faire une ligne de 6
+- TicTacMo : plateau 3x3, placement libre, un pion placé par tour, 3 joueurs, faire une ligne de 3
 
 ## Quand une variation est-elle fixée ?
 
 - à l’écriture du programme : plateau (taille, cases bloquées, bords reliés), longueur et directions de ligne, but, mode de placement, pions par tour, disparition des pions, nombre de joueurs
 - au lancement d’une partie : choix du preset, qui joue en premier, IA de chaque joueur
-- en cours de partie : 
+- en cours de partie :
 
 ## Nombre de configurations
 
