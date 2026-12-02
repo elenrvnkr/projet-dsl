@@ -1,0 +1,9 @@
+// Tic-Tac-Toe éphémère
+
+game TicTacToe {
+    players 2
+    board square 3
+    placement anywhere
+    keep last 3 stones
+    win line 3
+}
