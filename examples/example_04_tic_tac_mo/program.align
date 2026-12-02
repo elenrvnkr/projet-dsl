@@ -1,0 +1,8 @@
+// Tic-Tac-Mo
+
+game TicTacMo {
+    players 3
+    board rect 5 by 3
+    placement anywhere
+    win line 3
+}

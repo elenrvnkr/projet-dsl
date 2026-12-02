@@ -2,7 +2,7 @@
 
 game ConnectFour {
     players 2
-    board rect 6 by 7
+    board rect 7 by 6
     placement gravity
     win line 4
 }
