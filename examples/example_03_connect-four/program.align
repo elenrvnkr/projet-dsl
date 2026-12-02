@@ -1,6 +1,6 @@
 // Connect-Four
 
-game Connect-Four {
+game ConnectFour {
     players 2
     board rect 6 by 7
     placement gravity
