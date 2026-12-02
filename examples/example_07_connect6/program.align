@@ -1,0 +1,8 @@
+// Connect6
+
+game Connect6 {
+    players 2
+    board square 19
+    placement anywhere stones 1 then 2
+    win line 6
+}

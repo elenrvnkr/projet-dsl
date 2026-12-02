@@ -1,0 +1,6 @@
+Connect6.
+
+Deux joueurs jouent sur un plateau de 19x19.
+Le premier joueur peut placer une pièce sur le premier tour. Après ça, chaque joueur peut poser 2 pièces par tour sur une case vide.
+Le premier joueur qui parvient à aligner six de ses symboles (horizontalement, verticalement ou diagonale) gagne la partie. 
+Si la grille est remplie sans qu'aucun joueur n'ait réussie à aligner six symboles, la partie est nulle.
