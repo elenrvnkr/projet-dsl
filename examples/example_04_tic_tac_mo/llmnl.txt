@@ -1,0 +1,6 @@
+Tic-Tac-Mo. 
+
+Une variante de Tic-Tac-Toe à 3 joueurs qui est joué sur un plateau de 3x5. 
+Les joueurs X, O et Y jouent chacun leur tour dans cet ordre en plaçant un symbole dans une case vide. 
+Le premier joueur qui parvient à aligner trois de ses symboles (horizontalement, verticalement ou diagonale) gagne la partie. 
+Si la grille est remplie sans qu'aucun joueur n'ait réussie à aligner trois symboles, la partie est nulle.
