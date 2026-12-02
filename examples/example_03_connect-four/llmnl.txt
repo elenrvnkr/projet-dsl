@@ -1,0 +1,5 @@
+Connect Four.
+
+Deux joueurs, X et O, placent chacun leur tour un symbole dans une case vide d'une grille 6x7. 
+Le premier joueur qui parvient à aligner quatre de ses symboles (horizontalement, verticalement ou diagonale) gagne la partie. 
+Les pions sont affectés par la gravité, ainsi, si un pion est posé sur une case et que la case en dessous ne comporte pas de pion, il tombe automatiquement en bas.
