@@ -1,6 +1,6 @@
 // Tic-Tac-Toe éphémère
 
-game TicTacToe {
+game TicTacToeEphemere {
     players 2
     board square 3
     placement anywhere

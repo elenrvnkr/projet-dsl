@@ -1,0 +1,8 @@
+Squava
+
+Deux joueurs jouent sur un plateau de 5x5.
+Les joueurs jouent chacun leur tour en plaçant un symbole dans une case vide. 
+Le premier joueur qui parvient à aligner quatre de ses symboles snas avoir aligner trois pions auparavant (horizontalement, verticalement ou diagonale) gagne la partie. 
+Le joueur qui aligne 3 symboles (horizontalement, verticalement ou diagonale) perd.
+Si la grille est remplie sans qu'aucun joueur n'ait réussie à aligner six symboles, la partie est nulle.
+Après le premier coup, le second joueur peut choisir d'échanger de couleur.

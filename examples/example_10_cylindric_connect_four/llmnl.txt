@@ -1,0 +1,7 @@
+Connect Four Cylindrique.
+
+Deux joueurs, X et O, placent chacun leur tour un symbole dans une case vide d'une grille 6x7. 
+Le premier joueur qui parvient à aligner quatre de ses symboles (horizontalement, verticalement ou diagonale) gagne la partie. 
+Les pions sont affectés par la gravité, ainsi, si un pion est posé sur une case et que la case en dessous ne comporte pas de pion, il tombe automatiquement en bas.
+Si la grille est remplie sans qu'aucun joueur n'ait réussie à aligner quatre symboles, la partie est nulle.
+Le côté droit et gauche sont connectés donc la colonne 7 est située à côté de la colonne 1. Les lignes de quatre symbole peuvent donc être à cheval sur cette frontière.

@@ -1,0 +1,6 @@
+Tic-Tac-Toe éphémère. 
+
+Deux joueurs, X et O, placent chacun leur tour un symbole dans une case vide d'une grille 3x3. 
+Le premier joueur qui parvient à aligner trois de ses symboles (horizontalement, verticalement ou diagonale) gagne la partie. 
+Chaque joueur peut avoir maximum 3 pions sur le plateau. Quand un joueur en placeun quatrième, le plus vieux est supprimé du plateau.
+Le plateau ne peut jamais être rempli donc le jeu ne peut pas être nul.

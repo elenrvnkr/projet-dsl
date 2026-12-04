@@ -1,0 +1,6 @@
+Gomoku, avec des options.
+
+Deux joueurs placent chacun leur tour une pion sur une case vide d'un plateau carré (9x9, 13x13, 15x15 par défaut ou 19x19).
+Le premier joueur qui parvient à aligner cinq de ses symboles (horizontalement, verticalement ou diagonale) gagne la partie. 
+Dans la version standard, l'alignement doit être composé exactement de cinq pions : six ou plus ne fait pas gagner la partie.
+Dans la version free-style, cinq ou plus constitue une victoire.

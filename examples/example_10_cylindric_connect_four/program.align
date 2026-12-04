@@ -1,0 +1,9 @@
+// Connect-Four cylindrique
+
+
+game CylindricFour {
+    board rect 7 by 6
+    wrap horizontal
+    placement gravity
+    win line 4
+}

@@ -1,0 +1,7 @@
+Connect Four Misere avec cases bloquées.
+
+Deux joueurs, X et O, placent chacun leur tour un symbole dans une case vide d'une grille 6x7. 
+Le premier joueur qui parvient à aligner quatre de ses symboles (horizontalement, verticalement ou diagonale) perd la partie. 
+Les pions sont affectés par la gravité, ainsi, si un pion est posé sur une case et que la case en dessous ne comporte pas de pion, il tombe automatiquement en bas.
+Si la grille est remplie sans qu'aucun joueur n'ait réussie à aligner quatre symboles, la partie est nulle.
+Les deux cases les plus basses de la colonne 4 sont bloquées donc les symboles restent au dessus de ce pilier.

@@ -1,0 +1,9 @@
+// Squava
+
+game Squava {
+    players 2
+    board square 5
+    swap
+    win line 4
+    lose line 3
+}

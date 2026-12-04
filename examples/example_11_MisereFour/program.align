@@ -1,0 +1,7 @@
+// Connect-Four misèrable et bloqué
+
+game MisereFour {
+    board rect 7 by 6 blocked (4,1), (4,2)
+    placement gravity
+    lose line 4
+}

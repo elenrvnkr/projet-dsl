@@ -1,0 +1,23 @@
+// Gomoku
+
+game Gomoku {
+    board square 15
+    placement anywhere
+    win line 5 exactly
+}
+
+game GomokuFreestyle extends Gomoku {
+    win line 5
+}
+
+game Gomoku9 extends Gomoku {
+    board square 9
+}
+
+game Gomoku13 extends Gomoku {
+    board square 13
+}
+
+game Gomoku19 extends Gomoku {
+    board square 19
+}
