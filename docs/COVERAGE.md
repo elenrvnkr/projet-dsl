@@ -18,5 +18,9 @@
 | Condition de victoire : l'adversaire connecte 3 éléments | tic_tac_toe_misere |
 | Plateau carré | tic_tac_toe |
 | Swap |aucun |
+| Plusieurs win conditions |aucun |
+| Avoir une ligne d'exactement le nombre requis (pas encore fait par notre DSL) | Gomoku |
+| Les pions peuvent être promoted (pas encore fait par notre DSL) | boop |
+| Possibilité de changer les pions en les touchant plutôt que de poser un nouveau pion (pas encore fait par notre DSL) | traffic lights |
 
 
