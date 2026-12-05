@@ -1,0 +1,8 @@
+// Cluster Gomoku
+
+game ClusterGomoku {
+    players 2
+    board square 9
+    placement adjacent
+    win line 5
+}

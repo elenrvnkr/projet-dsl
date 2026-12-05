@@ -1,0 +1,7 @@
+Cluster Gomoku.
+
+Deux joueurs placent chacun leur tour une pion sur une case vide d'un plateau carré 9x9.
+Chaque symbole doit être placé à côté d'un pion déjà posé sur le plateau.
+Le premier joueur qui parvient à aligner cinq de ses symboles (horizontalement, verticalement ou diagonale) gagne la partie. 
+Si la grille est remplie sans qu'aucun joueur n'ait réussie à aligner cinq symboles, la partie est nulle.
+

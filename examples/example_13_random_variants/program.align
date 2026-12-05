@@ -1,0 +1,42 @@
+// pleins de variantes pour faire un bon coverage
+
+// Handicap : le joueur 2 commence avec un pion au centre
+game HandicapTicTacToe {
+    board rect 4 by 3
+    start player 2 at (2,2)
+    win line 3
+}
+
+// Seules les diagonales comptent
+game DiagonalsOnly {
+    board square 4
+    win line 3 along diagonal, antidiagonal
+}
+
+// Puissance 4 sans diagonales
+game OrthogonalFour {
+    board rect 7 by 6
+    placement gravity
+    win line 4 along horizontal, vertical
+}
+
+// Deux pions par tour, dès le premier
+game DoubleDropFive {
+    board rect 9 by 7
+    placement gravity stones 2
+    win line 5
+}
+
+// Plateau cylindrique vertical : le haut touche le bas
+game VerticalRing {
+    board rect 6 by 4 wrap vertical
+    win line 3
+}
+
+// Pions de départ des trois joueurs et plateau troué
+game HolesAndStart {
+    players 3
+    board square 5 blocked (3,3) wrap both
+    start player 1 at (1,1) player 2 at (5,5)
+    win line 3
+}

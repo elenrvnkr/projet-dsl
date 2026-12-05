@@ -1,0 +1,43 @@
+
+game Base {
+    players 2
+    placement anywhere
+}
+
+game TicTacToe extends Base {
+    board square 3
+    win line 3
+}
+
+game TicTacToeMisere extends TicTacToe {
+    lose line 3
+}
+
+game TicTacMo extends TicTacToe {
+    players 3
+    board rect 5 by 3
+}
+
+game ConnectFour extends Base {
+    board rect 7 by 6
+    placement gravity
+    win line 4
+}
+
+game Gomoku extends Base {
+    board square 15
+    win line 5 exactly
+}
+
+game Connect6 extends Base {
+    board square 19
+    placement anywhere stones 1 then 2
+    win line 6
+}
+
+game Squava extends Base {
+    board square 5
+    swap
+    win line 4
+    lose line 3
+}

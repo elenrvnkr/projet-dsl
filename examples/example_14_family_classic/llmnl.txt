@@ -1,0 +1,8 @@
+Une famille de jeux d'alignement classiques partageant une base commune (deux joueurs, des pions placés sur n'importe quelle case libre) : 
+- le Tic-Tac-Toe (3x3, trois d'affilée)
+- sa version « misère » (on perd dès qu'on en aligne trois)
+- Tic-Tac-Mo (3 joueurs, 3 lignes x 5 colonnes)
+- Connect Four (7x6 avec gravité, quatre d'affilée)
+- Gomoku (15x15, exactement cinq d'affilée)
+- Connect6 (19x19, une pierre puis deux par tour, six d'affilée)
+- Squava (5x5, swap, quatre pour gagner et trois pour perdre).

@@ -1,0 +1,10 @@
+6 variants de Tic-Tac-Toe.
+
+
+(1) Handicap : sur une grille de 4 colonnes et 3 lignes, le deuxième joueur commence en plaçant un jeton sur la case de la colonne 2, ligne 2, puis c'est au tour du premier joueur. Celui qui aligne trois jetons gagne. 
+(2) Diagonals only : sur une grille 4x4, seules les lignes diagonales de trois comptent. 
+(3) Orthogonal Connect Four : variante du Puissance 4 avec gravité, mais seules les lignes horizontales et verticales de quatre jetons permettent de gagner. 
+(4) Double drop : sur une grille de 9 colonnes et 7 lignes avec gravité, à chaque tour, un joueur pose deux disques, et celui qui aligne cinq pièces remporte la partie. 
+(5) Vertical ring : sur une grille de 6 colonnes et 4 lignes, le bord supérieur est relié au bord inférieur. Celui qui aligne trois pièces remporte la partie. 
+(6) Holes and start : trois joueurs sur un plateau 5x5 (les deux bords sont reliés) dont la case centrale est bloquée. Le joueur 1 commence en (1,1) et le joueur 2 en (5,5) et trois symboles alignés à la suite permettent de gagner.
+
