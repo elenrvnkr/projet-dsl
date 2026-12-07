@@ -1,4 +1,4 @@
-// error: line 4
+// error: line 7
 
 game TicTacToe {
     players 2

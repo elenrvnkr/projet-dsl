@@ -1,3 +1,5 @@
+// error: line 3
+
 game {
     board square 3
     win line 3

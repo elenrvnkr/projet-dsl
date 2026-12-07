@@ -1,3 +1,5 @@
+// error: line 5
+
 game Bad {
     win line 3
     board square 3

@@ -1,3 +1,5 @@
+// error: line 4
+
 game Bad {
     board rect 7 6
     win line 4

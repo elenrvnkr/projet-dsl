@@ -1,3 +1,5 @@
+// error: line 6
+
 game Bad {
     board square 3
     keep last 2 stones

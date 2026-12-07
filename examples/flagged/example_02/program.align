@@ -1,8 +1,6 @@
-// error: line 4
+// error: line 5
 
-game TicTacToe {
-    players 0
-    board square 0
-    placement anywhere
-    win line 0
+game Bad {
+    board square 3
+    win line 5
 }

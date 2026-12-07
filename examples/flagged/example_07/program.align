@@ -1,5 +1,0 @@
-game Bad {
-    board rect 7 by 6 wrap vertical
-    placement gravity
-    win line 4
-}
