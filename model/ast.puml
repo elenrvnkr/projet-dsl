@@ -1,0 +1,119 @@
+@startuml
+' @pos Game 1134,355
+' @pos Start 1340,30
+title ats.ts
+
+interface Board {
+  -container: Game
+  -type: 'Board'
+  -cells: Array<Cell>
+  -shape: Shape
+  -wrap?: Wrap
+}
+
+interface Cell {
+  -type: 'Cell'
+  -col: 'col'
+  -row: 'row'
+}
+
+interface Game {
+  -container: Program
+  -type: 'Game'
+  -board?: Board
+  -lifetime?: Lifetime
+  -name: string
+  -parent?: langium.Reference<Game>
+  -placement?: Placement
+  -players?: number
+  -rules: Array<LineRule>
+  -start?: Start
+  -swap: boolean
+}
+
+interface Lifetime{
+  -container: Game
+  -type: 'Lifetime'
+  -count: number
+}
+
+interface LineRule{
+  -container: Game
+  -type: 'LineRule'
+  -dirs: Array<Direction>
+  -exact: boolean
+  -leangth: number
+  -outcome: Outcome
+}
+
+interface Placement{
+  -container: Game
+  -type: 'Placement'
+  -first?: number
+  -mode: PlacementMode
+  next?: number
+}
+
+interface Program{
+  -type: 'Program'
+  -games: Array<Game>
+}
+
+interface RectShape{
+  -container: Board
+  -type: 'RectShape'
+  -height: number
+  -width: number
+}
+
+interface SquareShape{
+  -container: Board
+  -type: 'SquareShape'
+  -size: number
+}
+
+interface Start{
+  -container: Game
+  -type: 'Start'
+  -stones: Array<Stone>
+}
+
+interface Stone{
+  -container: Start
+  -type: 'Stone'
+  -cell: Cell
+  -owner: 'owner'
+}
+
+Board<|--langium.AstNode
+Cell<|--langium.AstNode
+Game<|--langium.AstNode
+Lifetime<|--langium.AstNode
+LineRule<|--langium.AstNode
+Placement<|--langium.AstNode
+Program<|--langium.AstNode
+RectShape<|--langium.AstNode
+SquareShape<|--langium.AstNode
+Start<|--langium.AstNode
+Stone<|--langium.AstNode
+
+Board*--Game
+Cell*--Board
+Cell*--Stone
+Game*--Program
+Lifetime*--Game
+LineRule*--Game
+Placement*--Game
+RectShape*--Board
+SquareShape*--Board
+Start*--Game
+Stone*--Start
+
+Board-->Cell
+Game-->Game
+Game-->LineRule
+LineRule-->Directions
+Program-->Game
+Start-->Stone
+
+@enduml
