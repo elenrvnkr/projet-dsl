@@ -1,5 +1,5 @@
 {
-    "name": "alignement-workspace",
+    "name": "align-workspace",
     "description": "Base workspace package",
     "version": "0.0.1",
     "type": "module",

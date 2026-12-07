@@ -34,13 +34,13 @@ async function startLanguageClient(context: vscode.ExtensionContext): Promise<La
 
     // Options to control the language client
     const clientOptions: LanguageClientOptions = {
-        documentSelector: [{ scheme: '*', language: 'alignement' }]
+        documentSelector: [{ scheme: '*', language: 'align' }]
     };
 
     // Create the language client and start the client.
     const client = new LanguageClient(
-        'alignement',
-        'alignement',
+        'align',
+        'align',
         serverOptions,
         clientOptions
     );

@@ -1,14 +1,14 @@
 {
-    "projectName": "Alignement",
+    "projectName": "Align",
     "languages": [
         {
-            "id": "alignement",
-            "grammar": "src/alignement.langium",
+            "id": "align",
+            "grammar": "src/align.langium",
             "fileExtensions": [
                 ".align"
             ],
             "textMate": {
-                "out": "syntaxes/alignement.tmLanguage.json"
+                "out": "syntaxes/align.tmLanguage.json"
             }
         }
     ],

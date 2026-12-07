@@ -1,6 +1,6 @@
-grammar Alignement
+grammar Align
 
-entry rules:
+entry Program:
     (persons+=Person | greetings+=Greeting)*;
 
 Person:

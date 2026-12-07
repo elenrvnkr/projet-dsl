@@ -1,5 +1,5 @@
-import type { rules } from 'alignement-language';
-import { createAlignementServices, AlignementLanguageMetaData } from 'alignement-language';
+import type { Program } from 'align-language';
+import { createAlignServices, AlignLanguageMetaData } from 'align-language';
 import chalk from 'chalk';
 import { Command } from 'commander';
 import { extractAstNode } from './util.js';
@@ -14,8 +14,8 @@ const packagePath = path.resolve(__dirname, '..', 'package.json');
 const packageContent = await fs.readFile(packagePath, 'utf-8');
 
 export const generateAction = async (fileName: string, opts: GenerateOptions): Promise<void> => {
-    const services = createAlignementServices(NodeFileSystem).Alignement;
-    const model = await extractAstNode<rules>(fileName, services);
+    const services = createAlignServices(NodeFileSystem).Align;
+    const model = await extractAstNode<Program>(fileName, services);
     const generatedFilePath = generateJavaScript(model, fileName, opts.destination);
     console.log(chalk.green(`JavaScript code generated successfully: ${generatedFilePath}`));
 };
@@ -29,7 +29,7 @@ export default function(): void {
 
     program.version(JSON.parse(packageContent).version);
 
-    const fileExtensions = AlignementLanguageMetaData.fileExtensions.join(', ');
+    const fileExtensions = AlignLanguageMetaData.fileExtensions.join(', ');
     program
         .command('generate')
         .argument('<file>', `source file (possible file extensions: ${fileExtensions})`)

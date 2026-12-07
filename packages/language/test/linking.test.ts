@@ -2,16 +2,16 @@ import { afterEach, beforeAll, describe, expect, test } from "vitest";
 import { EmptyFileSystem, type LangiumDocument } from "langium";
 import { expandToString as s } from "langium/generate";
 import { clearDocuments, parseHelper } from "langium/test";
-import type { rules } from "alignement-language";
-import { createAlignementServices, isrules } from "alignement-language";
+import type { Program } from "align-language";
+import { createAlignServices, isProgram } from "align-language";
 
-let services: ReturnType<typeof createAlignementServices>;
-let parse:    ReturnType<typeof parseHelper<rules>>;
-let document: LangiumDocument<rules> | undefined;
+let services: ReturnType<typeof createAlignServices>;
+let parse:    ReturnType<typeof parseHelper<Program>>;
+let document: LangiumDocument<Program> | undefined;
 
 beforeAll(async () => {
-    services = createAlignementServices(EmptyFileSystem);
-    parse = parseHelper<rules>(services.Alignement);
+    services = createAlignServices(EmptyFileSystem);
+    parse = parseHelper<Program>(services.Align);
 
     // activate the following if your linking test requires elements from a built-in library, for example
     // await services.shared.workspace.WorkspaceManager.initializeWorkspace([]);
@@ -48,6 +48,6 @@ function checkDocumentValid(document: LangiumDocument): string | undefined {
           ${document.parseResult.parserErrors.map(e => e.message).join('\n  ')}
     `
         || document.parseResult.value === undefined && `ParseResult is 'undefined'.`
-        || !isrules(document.parseResult.value) && `Root AST object is a ${document.parseResult.value.$type}, expected a 'rules'.`
+        || !isProgram(document.parseResult.value) && `Root AST object is a ${document.parseResult.value.$type}, expected a 'Program'.`
         || undefined;
 }

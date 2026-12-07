@@ -1,10 +1,10 @@
-import type { rules } from 'alignement-language';
+import type { Program } from 'align-language';
 import { expandToNode, joinToNode, toString } from 'langium/generate';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { extractDestinationAndName } from './util.js';
 
-export function generateJavaScript(model: rules, filePath: string, destination: string | undefined): string {
+export function generateJavaScript(model: Program, filePath: string, destination: string | undefined): string {
     const data = extractDestinationAndName(filePath, destination);
     const generatedFilePath = `${path.join(data.destination, data.name)}.js`;
 

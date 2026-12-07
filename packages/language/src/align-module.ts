@@ -1,14 +1,14 @@
 import { type Module, inject } from 'langium';
 import { createDefaultModule, createDefaultSharedModule, type DefaultSharedModuleContext, type LangiumServices, type LangiumSharedServices, type PartialLangiumServices } from 'langium/lsp';
-import { AlignementGeneratedModule, AlignementGeneratedSharedModule } from './generated/module.js';
-import { AlignementValidator, registerValidationChecks } from './alignement-validator.js';
+import { AlignGeneratedModule, AlignGeneratedSharedModule } from './generated/module.js';
+import { AlignValidator, registerValidationChecks } from './align-validator.js';
 
 /**
  * Declaration of custom services - add your own service classes here.
  */
-export type AlignementAddedServices = {
+export type AlignAddedServices = {
     validation: {
-        AlignementValidator: AlignementValidator
+        AlignValidator: AlignValidator
     }
 }
 
@@ -16,16 +16,16 @@ export type AlignementAddedServices = {
  * Union of Langium default services and your custom services - use this as constructor parameter
  * of custom service classes.
  */
-export type AlignementServices = LangiumServices & AlignementAddedServices
+export type AlignServices = LangiumServices & AlignAddedServices
 
 /**
  * Dependency injection module that overrides Langium default services and contributes the
  * declared custom services. The Langium defaults can be partially specified to override only
  * selected services, while the custom services must be fully specified.
  */
-export const AlignementModule: Module<AlignementServices, PartialLangiumServices & AlignementAddedServices> = {
+export const AlignModule: Module<AlignServices, PartialLangiumServices & AlignAddedServices> = {
     validation: {
-        AlignementValidator: () => new AlignementValidator()
+        AlignValidator: () => new AlignValidator()
     }
 };
 
@@ -44,25 +44,25 @@ export const AlignementModule: Module<AlignementServices, PartialLangiumServices
  * @param context Optional module context with the LSP connection
  * @returns An object wrapping the shared services and the language-specific services
  */
-export function createAlignementServices(context: DefaultSharedModuleContext): {
+export function createAlignServices(context: DefaultSharedModuleContext): {
     shared: LangiumSharedServices,
-    Alignement: AlignementServices
+    Align: AlignServices
 } {
     const shared = inject(
         createDefaultSharedModule(context),
-        AlignementGeneratedSharedModule
+        AlignGeneratedSharedModule
     );
-    const Alignement = inject(
+    const Align = inject(
         createDefaultModule({ shared }),
-        AlignementGeneratedModule,
-        AlignementModule
+        AlignGeneratedModule,
+        AlignModule
     );
-    shared.ServiceRegistry.register(Alignement);
-    registerValidationChecks(Alignement);
+    shared.ServiceRegistry.register(Align);
+    registerValidationChecks(Align);
     if (!context.connection) {
         // We don't run inside a language server
         // Therefore, initialize the configuration provider instantly
         shared.workspace.ConfigurationProvider.initialized({});
     }
-    return { shared, Alignement };
+    return { shared, Align };
 }

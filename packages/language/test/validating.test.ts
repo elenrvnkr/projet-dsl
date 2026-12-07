@@ -3,16 +3,16 @@ import { EmptyFileSystem, type LangiumDocument } from "langium";
 import { expandToString as s } from "langium/generate";
 import { parseHelper } from "langium/test";
 import type { Diagnostic } from "vscode-languageserver-types";
-import type { rules } from "alignement-language";
-import { createAlignementServices, isrules } from "alignement-language";
+import type { Program } from "align-language";
+import { createAlignServices, isProgram } from "align-language";
 
-let services: ReturnType<typeof createAlignementServices>;
-let parse:    ReturnType<typeof parseHelper<rules>>;
-let document: LangiumDocument<rules> | undefined;
+let services: ReturnType<typeof createAlignServices>;
+let parse:    ReturnType<typeof parseHelper<Program>>;
+let document: LangiumDocument<Program> | undefined;
 
 beforeAll(async () => {
-    services = createAlignementServices(EmptyFileSystem);
-    const doParse = parseHelper<rules>(services.Alignement);
+    services = createAlignServices(EmptyFileSystem);
+    const doParse = parseHelper<Program>(services.Align);
     parse = (input: string) => doParse(input, { validation: true });
 
     // activate the following if your linking test requires elements from a built-in library, for example
@@ -57,7 +57,7 @@ function checkDocumentValid(document: LangiumDocument): string | undefined {
           ${document.parseResult.parserErrors.map(e => e.message).join('\n  ')}
     `
         || document.parseResult.value === undefined && `ParseResult is 'undefined'.`
-        || !isrules(document.parseResult.value) && `Root AST object is a ${document.parseResult.value.$type}, expected a 'rules'.`
+        || !isProgram(document.parseResult.value) && `Root AST object is a ${document.parseResult.value.$type}, expected a 'Program'.`
         || undefined;
 }
 

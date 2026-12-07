@@ -1,5 +1,5 @@
 {
-    "name": "alignement-cli",
+    "name": "align-cli",
     "description": "The cli specific package",
     "version": "0.0.1",
     "type": "module",
@@ -13,7 +13,7 @@
         "src"
     ],
     "bin": {
-        "alignement-cli": "./bin/cli.js"
+        "align-cli": "./bin/cli.js"
     },
     "scripts": {
         "clean": "shx rm -fr *.tsbuildinfo out",
@@ -21,7 +21,7 @@
         "build:clean": "npm run clean && npm run build"
     },
     "dependencies": {
-        "alignement-language": "0.0.1",
+        "align-language": "0.0.1",
         "chalk": "~5.6.2",
         "commander": "~15.0.0"
     }

@@ -1,14 +1,14 @@
 import type { ValidationAcceptor, ValidationChecks } from 'langium';
-import type { AlignementAstType, Person } from './generated/ast.js';
-import type { AlignementServices } from './alignement-module.js';
+import type { AlignAstType, Person } from './generated/ast.js';
+import type { AlignServices } from './align-module.js';
 
 /**
  * Register custom validation checks.
  */
-export function registerValidationChecks(services: AlignementServices) {
+export function registerValidationChecks(services: AlignServices) {
     const registry = services.validation.ValidationRegistry;
-    const validator = services.validation.AlignementValidator;
-    const checks: ValidationChecks<AlignementAstType> = {
+    const validator = services.validation.AlignValidator;
+    const checks: ValidationChecks<AlignAstType> = {
         Person: validator.checkPersonStartsWithCapital
     };
     registry.register(checks, validator);
@@ -17,7 +17,7 @@ export function registerValidationChecks(services: AlignementServices) {
 /**
  * Implementation of custom validations.
  */
-export class AlignementValidator {
+export class AlignValidator {
 
     checkPersonStartsWithCapital(person: Person, accept: ValidationAcceptor): void {
         if (person.name) {

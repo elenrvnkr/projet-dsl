@@ -12,31 +12,31 @@
     ],
     "contributes": {
         "languages": [{
-            "id": "alignement",
-            "aliases": ["alignement", "alignement"],
+            "id": "align",
+            "aliases": ["align", "align"],
             "extensions": [".align"],
             "configuration": "./language-configuration.json"
         }],
         "grammars": [{
-            "language": "alignement",
-            "scopeName": "source.alignement",
-            "path": "syntaxes/alignement.tmLanguage.json"
+            "language": "align",
+            "scopeName": "source.align",
+            "path": "syntaxes/align.tmLanguage.json"
         }]
     },
     "activationEvents": [
-        "onLanguage:alignement"
+        "onLanguage:align"
     ],
     "main": "./out/extension/main.cjs",
     "scripts": {
         "clean": "shx rm -fr *.tsbuildinfo out syntaxes",
         "vscode:prepublish": "npm run build",
-        "build:prepare": "shx mkdir -p ./syntaxes/ && shx cp -f ../language/syntaxes/alignement.tmLanguage.json ./syntaxes/alignement.tmLanguage.json",
+        "build:prepare": "shx mkdir -p ./syntaxes/ && shx cp -f ../language/syntaxes/align.tmLanguage.json ./syntaxes/align.tmLanguage.json",
         "build": "npm run build:prepare && tsc -b tsconfig.json && node esbuild.mjs",
         "build:clean": "npm run clean && npm run build",
         "watch": "npm run build:prepare && concurrently -n tsc,esbuild -c blue,yellow \"tsc -b tsconfig.json --watch\" \"node esbuild.mjs --watch\""
     },
     "dependencies": {
-        "alignement-language": "0.0.1",
+        "align-language": "0.0.1",
         "vscode-languageclient": "~10.1.0",
         "vscode-languageserver": "~10.1.0"
     },
