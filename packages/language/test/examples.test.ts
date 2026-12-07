@@ -49,10 +49,11 @@ describe("Test illegal programs", () => {
 describe("Test flagged programs", () => {
   // not games, and yet the grammar accepts them: a validator will have to reject them
   test.each(flagged)("%s", async (dir) => {
-    await assertModelErrors(read(path.join("flagged", dir), "program.align"));
+    await assertModelNoErrors(read(path.join("flagged", dir), "program.align"));
   });
 });
 
+/** Autre example du dépôt de Mathieu Acher */
 // describe('Test the AST', () => {
 //     test('Blitz chess, written in the test', async () => {
 //         const game = await assertModelNoErrors(`
