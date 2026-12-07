@@ -1,0 +1,7 @@
+game TicTacToe {
+    players 2
+    board square 3
+    placement anywhere
+    lose line 3
+    win line 3
+}
