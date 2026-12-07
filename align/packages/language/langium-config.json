@@ -1,0 +1,16 @@
+{
+    "projectName": "Alignement",
+    "languages": [
+        {
+            "id": "alignement",
+            "grammar": "src/alignement.langium",
+            "fileExtensions": [
+                ".align"
+            ],
+            "textMate": {
+                "out": "syntaxes/alignement.tmLanguage.json"
+            }
+        }
+    ],
+    "out": "src/generated"
+}
