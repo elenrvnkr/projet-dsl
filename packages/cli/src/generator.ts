@@ -1,4 +1,4 @@
-import type { Program } from 'align-language';
+import type {Program } from 'align-language';
 import { expandToNode, joinToNode, toString } from 'langium/generate';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
@@ -11,7 +11,7 @@ export function generateJavaScript(model: Program, filePath: string, destination
     const fileNode = expandToNode`
         "use strict";
 
-        ${joinToNode(model.greetings, greeting => `console.log('Hello, ${greeting.person.ref?.name}!');`, { appendNewLineIfNotEmpty: true })}
+        ${joinToNode(model.games, Game => `console.log('Hello, ${Game.name}!');`, { appendNewLineIfNotEmpty: true })}
     `.appendNewLineIfNotEmpty();
 
     if (!fs.existsSync(data.destination)) {
