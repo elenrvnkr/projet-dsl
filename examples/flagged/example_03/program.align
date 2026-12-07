@@ -1,3 +1,5 @@
+// error: line 4
+
 game TicTacToe {
     players 2
     board square 3

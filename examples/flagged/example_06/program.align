@@ -1,0 +1,5 @@
+game Bad {
+    board square 3
+    keep last 2 stones
+    win line 3
+}

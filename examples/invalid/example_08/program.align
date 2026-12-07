@@ -1,0 +1,4 @@
+game {
+    board square 3
+    win line 3
+}

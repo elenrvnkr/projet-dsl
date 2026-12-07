@@ -1,0 +1,4 @@
+game Bad {
+    board square 3
+    win line 5
+}
