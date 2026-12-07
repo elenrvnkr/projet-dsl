@@ -20,6 +20,13 @@ export const generateAction = async (fileName: string, opts: GenerateOptions): P
     console.log(chalk.green(`JavaScript code generated successfully: ${generatedFilePath}`));
 };
 
+export const generateActionAst = async (fileName: string): Promise<void> => {
+    const services = createAlignServices(NodeFileSystem).Align;
+    const model = await extractAstNode<Program>(fileName, services);
+    console.log(services.serializer.JsonSerializer.serialize(model, { space: 2 }));
+};
+
+
 export type GenerateOptions = {
     destination?: string;
 }
@@ -36,6 +43,14 @@ export default function(): void {
         .option('-d, --destination <dir>', 'destination directory of generating')
         .description('generates JavaScript code that prints "Hello, {name}!" for each greeting in a source file')
         .action(generateAction);
+
+    const fileExtensions2 = AlignLanguageMetaData.fileExtensions.join(', ');
+    program
+        .command('ast')
+        .argument('<file>', `source file (possible file extensions: ${fileExtensions2})`)
+        .option('-d, --destination <dir>', 'destination directory of generating')
+        .description('generates JavaScript code that prints "Hello, {name}!" for each greeting in a source file')
+        .action(generateActionAst);
 
     program.parse(process.argv);
 }
