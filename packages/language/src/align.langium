@@ -40,7 +40,7 @@ Wrap returns string: 'horizontal' | 'vertical' | 'both';
 // anywhere : toute case vide / gravity : le pion tombe en bas de la colonne / adjacent : à côté d'un pion déjà posé
 // stones 1 then 2 : 1 pion au premier tour, 2 ensuite / stones 2 : 2 pions à chaque tour
 Placement:
-    'placement' mode=PlacementMode ('stones' first=INT ('then' next=INT)?)?;
+    'placement' mode=PlacementMode ('stones' firstTurn=INT ('then' nextTurn=INT)?)?;
 PlacementMode returns string: 'anywhere' | 'gravity' | 'adjacent';
 
 // Position initiale : des pions déjà posés ???
@@ -48,7 +48,7 @@ Start: 'start' (stones+=Stone)+;
 Stone: 'player' owner=INT 'at' cell=Cell;
 
 // Chaque joueur ne garde que ses N derniers pions
-Lifetime: 'keep' 'last' count=INT 'stones';
+Lifetime: 'keep' 'last' keepLast=INT 'stones';
 
 // Fin de partie
 // win : celui qui forme la ligne gagne / lose : celui qui forme la ligne perd

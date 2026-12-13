@@ -44,12 +44,10 @@ export default function(): void {
         .description('generates JavaScript code that prints "Hello, {name}!" for each greeting in a source file')
         .action(generateAction);
 
-    const fileExtensions2 = AlignLanguageMetaData.fileExtensions.join(', ');
     program
         .command('ast')
-        .argument('<file>', `source file (possible file extensions: ${fileExtensions2})`)
-        .option('-d, --destination <dir>', 'destination directory of generating')
-        .description('generates JavaScript code that prints "Hello, {name}!" for each greeting in a source file')
+        .argument('<file>', `source file (possible file extensions: ${fileExtensions})`)
+        .description('prints the abstract syntax tree (AST) of a source file as JSON')
         .action(generateActionAst);
 
     program.parse(process.argv);

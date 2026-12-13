@@ -40,9 +40,9 @@ interface Lifetime{
 interface LineRule{
   -container: Game
   -type: 'LineRule'
-  -dirs: Array<Direction>
+  -dirs: Array<Directions>
   -exact: boolean
-  -leangth: number
+  -length: number
   -outcome: Outcome
 }
 

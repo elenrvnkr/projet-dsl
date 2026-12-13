@@ -1,49 +1,54 @@
-classDiagram
+@startuml
 
-    Direction <-- Goal
-    Game *-- Goal
+Direction <-- Goal
+Game *-- Goal
 
-    class Goal{
-        + kind : Goalkind
-        + length : int
-        + exact : boolean
-    }
+class Goal {
+    + kind : Goalkind
+    + length : int
+    + exact : boolean
+}
 
-    Program *-- Game
-    class Program{
-    }
+Program *-- Game
 
-    class Game{
-        + name : String 
-    }
+class Program {
+}
 
-    Game *--Board
-    Game *-- Players
-    Game *-- Placement
+class Game {
+    + name : String
+}
 
-    class Board{
-      + width : int
-      + height : int
-      
-    }
+Game *-- Board
+Game *-- Players
+Game *-- Placement
 
-    class Players{
-        + count : int
-    }
+class Board {
+    + width : int
+    + height : int
+}
 
-    Board *-- Cell
-    class Cell{
-        + col : int
-        + now:int
-        + blocked : bool
-        + occupied : bool
-    }
-    class Placement {
-        + mode : PlacementMode
-        + first turn : int
-        + next turn : int
-    }
-    class Pawns{
-      -int color
-      -canEat()
-    }
+class Players {
+    + count : int
+}
+
+Board *-- Cell
+
+class Cell {
+    + col : int
+    + row : int
+    + blocked : bool
+    + occupied : bool
+}
+
+class Placement {
+    + mode : PlacementMode
+    + first turn : int
+    + next turn : int
+}
+
+class Pawns {
+    - color : int
+    - canEat()
+}
+
+@enduml
