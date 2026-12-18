@@ -12,7 +12,8 @@
         "langium:generate": "npm run --workspace packages/language langium:generate",
         "langium:watch": "npm run --workspace packages/language langium:watch",
         "test": "npm run --workspace packages/language test",
-        "check": "npm run langium:generate && npm run build && npm test"
+        "check": "npm run langium:generate && npm run build && npm test",
+        "rules": "for d in examples/example_*/; do\n node packages/cli/bin/cli.js rules ${d}program.align > ${d}rules.txt\n done"
     },
     "devDependencies": {
         "@types/node": "~20.19.43",
