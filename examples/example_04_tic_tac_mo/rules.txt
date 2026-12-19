@@ -1,6 +1,6 @@
 TicTacMo
 
-Deux joueurs, X et O, placent chacun leur tour un symbole dans une case vide d'une grille 5x3.
-Le premier joueur qui parvient à aligner 3 de ses symboles (horizontalement, verticalement ou diagonale) gagne la partie.
-Si la grille est remplie sans qu'aucun joueur n'ait réussie à aligner 3 symboles, la partie est nulle.
-
+3 players (X, O, Y), play on a 3x5 (rows x columns) grid.
+Each turn, each player can place 1 symbol(s) on empty cell(s).
+The first player to line up 3 of their symbols (horizontaly, vertically or diagonally) wins the game.
+If the grid is filled without either player managing to line up 3 symbols, the game is a draw.

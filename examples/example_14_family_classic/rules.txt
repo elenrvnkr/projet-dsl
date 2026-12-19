@@ -1,0 +1,63 @@
+Base
+
+2 players (X, O), play on a 3x3 (rows x columns) grid.
+Each turn, each player can place 1 symbol(s) on empty cell(s).
+The first player to line up 0 of their symbols (horizontaly, vertically or diagonally) wins the game.
+If the grid is filled without either player managing to line up 0 symbols, the game is a draw.
+
+
+TicTacToe, variant of Base
+
+2 players (X, O), play on a 3x3 (rows x columns) grid.
+Each turn, each player can place 1 symbol(s) on empty cell(s).
+The first player to line up 3 of their symbols (horizontaly, vertically or diagonally) wins the game.
+If the grid is filled without either player managing to line up 3 symbols, the game is a draw.
+
+
+TicTacToeMisere, variant of TicTacToe
+
+2 players (X, O), play on a 3x3 (rows x columns) grid.
+Each turn, each player can place 1 symbol(s) on empty cell(s).
+The first player to line up 3 of their symbols (horizontaly, vertically or diagonally) loses the game.
+If the grid is filled without either player managing to line up 3 symbols, the game is a draw.
+
+
+TicTacMo, variant of TicTacToe
+
+3 players (X, O, Y), play on a 3x5 (rows x columns) grid.
+Each turn, each player can place 1 symbol(s) on empty cell(s).
+The first player to line up 3 of their symbols (horizontaly, vertically or diagonally) wins the game.
+If the grid is filled without either player managing to line up 3 symbols, the game is a draw.
+
+
+ConnectFour, variant of Base
+
+2 players (X, O), play on a 6x7 (rows x columns) grid.
+Each turn, each player can place 1 symbol(s) on empty cell(s).
+The first player to line up 4 of their symbols (horizontaly, vertically or diagonally) wins the game.
+The pieces are affected by gravity, so if a piece is placed on a cell and there is no piece on the cell below it, it automatically falls down.
+If the grid is filled without either player managing to line up 4 symbols, the game is a draw.
+
+
+Gomoku, variant of Base
+
+2 players (X, O), play on a 15x15 (rows x columns) grid.
+Each turn, each player can place 1 symbol(s) on empty cell(s).
+The first player to line up exactly 5 of their symbols (horizontaly, vertically or diagonally) wins the game.
+If the grid is filled without either player managing to line up 5 symbols, the game is a draw.
+
+
+Connect6, variant of Base
+
+2 players (X, O), play on a 19x19 (rows x columns) grid.
+The first player can place 1 symbol(s) on empty cell(s) during the first turn. Then, each player can place 2 symbol(s) on empty cell(s) per turn.
+The first player to line up 6 of their symbols (horizontaly, vertically or diagonally) wins the game.
+If the grid is filled without either player managing to line up 6 symbols, the game is a draw.
+
+
+Squava, variant of Base
+
+2 players (X, O), play on a 5x5 (rows x columns) grid.
+Each turn, each player can place 1 symbol(s) on empty cell(s).
+The first player to line up 4 of their symbols (horizontaly, vertically or diagonally) wins the game.
+If the grid is filled without either player managing to line up 4 symbols, the game is a draw.
