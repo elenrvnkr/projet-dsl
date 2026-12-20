@@ -3,7 +3,7 @@ Gomoku
 2 players (X, O), play on a 15x15 (rows x columns) grid.
 Each turn, each player can place 1 symbol(s) on empty cell(s).
 The first player to line up exactly 5 of their symbols (horizontaly, vertically or diagonally) wins the game.
-If the grid is filled without either player managing to line up 5 symbols, the game is a draw.
+If the grid is filled without the win wondition being triggered, the game is a draw.
 
 
 GomokuFreestyle, variant of Gomoku
@@ -11,7 +11,7 @@ GomokuFreestyle, variant of Gomoku
 2 players (X, O), play on a 15x15 (rows x columns) grid.
 Each turn, each player can place 1 symbol(s) on empty cell(s).
 The first player to line up 5 of their symbols (horizontaly, vertically or diagonally) wins the game.
-If the grid is filled without either player managing to line up 5 symbols, the game is a draw.
+If the grid is filled without the win wondition being triggered, the game is a draw.
 
 
 Gomoku9, variant of Gomoku
@@ -19,7 +19,7 @@ Gomoku9, variant of Gomoku
 2 players (X, O), play on a 9x9 (rows x columns) grid.
 Each turn, each player can place 1 symbol(s) on empty cell(s).
 The first player to line up exactly 5 of their symbols (horizontaly, vertically or diagonally) wins the game.
-If the grid is filled without either player managing to line up 5 symbols, the game is a draw.
+If the grid is filled without the win wondition being triggered, the game is a draw.
 
 
 Gomoku13, variant of Gomoku
@@ -27,7 +27,7 @@ Gomoku13, variant of Gomoku
 2 players (X, O), play on a 13x13 (rows x columns) grid.
 Each turn, each player can place 1 symbol(s) on empty cell(s).
 The first player to line up exactly 5 of their symbols (horizontaly, vertically or diagonally) wins the game.
-If the grid is filled without either player managing to line up 5 symbols, the game is a draw.
+If the grid is filled without the win wondition being triggered, the game is a draw.
 
 
 Gomoku19, variant of Gomoku
@@ -35,4 +35,4 @@ Gomoku19, variant of Gomoku
 2 players (X, O), play on a 19x19 (rows x columns) grid.
 Each turn, each player can place 1 symbol(s) on empty cell(s).
 The first player to line up exactly 5 of their symbols (horizontaly, vertically or diagonally) wins the game.
-If the grid is filled without either player managing to line up 5 symbols, the game is a draw.
+If the grid is filled without the win wondition being triggered, the game is a draw.

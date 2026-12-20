@@ -3,4 +3,4 @@ Connect6
 2 players (X, O), play on a 19x19 (rows x columns) grid.
 The first player can place 1 symbol(s) on empty cell(s) during the first turn. Then, each player can place 2 symbol(s) on empty cell(s) per turn.
 The first player to line up 6 of their symbols (horizontaly, vertically or diagonally) wins the game.
-If the grid is filled without either player managing to line up 6 symbols, the game is a draw.
+If the grid is filled without the win wondition being triggered, the game is a draw.

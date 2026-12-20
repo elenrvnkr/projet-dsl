@@ -37,15 +37,16 @@ export function generateRules(program: Program): string {
       parent = program.games[index].parent?.ref!;
     }
 
-    // valeurs par défaut
     let nb_players: number = 2;
     let col: string = "3";
     let row: string = "3";
-    let exact: string = "";
-    let length: number = 0;
+    // TODO gérer blocked
 
-    // TODO ajouter cas plusieurs règles
-    let outcome: string = "wins";
+    let wrap: boolean = false;
+    let wrap_type: string = "";
+
+    type Rule = [string, number, string];
+    let game_rules: Rule[] = [["", 0, "wins"]];
 
     // TODO changer en string pour gérer anywhere / gravity / adjacent
     let gravity: boolean = false;
@@ -53,9 +54,12 @@ export function generateRules(program: Program): string {
     let lifetime: boolean = false;
     let lifetime_nb: number = 0;
 
-    // TODO ajouter placement (là part du principe que tout est anywhere)
+    // TODO gérer start
+    
     let placement_first_turn: number = 1;
     let placement_then: number = 1;
+
+    let swap: boolean = false;
 
     let symbols: string = possible_symbols[0];
 
@@ -87,6 +91,14 @@ export function generateRules(program: Program): string {
       }
     }
 
+    if (program.games[index].board?.wrap != null) {
+      wrap = true;
+      wrap_type = program.games[index].board?.wrap!;
+    } else if (parent_bool && parent!.board?.wrap != null) {
+      wrap = true;
+      wrap_type = parent!.board?.wrap!;
+    }
+
     if (program.games[index].placement?.firstTurn != null) {
       placement_first_turn = program.games[index].placement?.firstTurn!;
       placement_then = program.games[index].placement?.nextTurn!;
@@ -95,22 +107,13 @@ export function generateRules(program: Program): string {
       placement_then = parent!.placement?.nextTurn!;
     }
 
-    if (program.games[index].rules[0]?.exact != null) {
-      exact = program.games[index].rules[0].exact ? "exactly " : "";
-    } else if (parent_bool && parent!.rules[0]?.exact != null) {
-      exact = parent!.rules[0].exact ? "exactly " : "";
-    }
-
-    if (program.games[index].rules[0]?.length != null) {
-      length = program.games[index].rules[0].length;
-    } else if (parent_bool && parent!.rules[0]?.length != null) {
-      length = parent!.rules[0].length!;
-    }
-
-    if (program.games[index].rules[0]?.outcome != null) {
-      outcome = program.games[index].rules[0].outcome == "win" ? "wins" : "loses";
-    } else if (parent_bool && parent!.rules[0]?.outcome != null) {
-      outcome = parent!.rules[0].outcome == "win" ? "wins" : "loses";
+    /* WARNING : je suis partie du principe que si l'enfant a des règles, elles overrident complètement celles du parent
+     * Par exemple si le parent a une win condition et qu'on veut rajouter une lose condition à l'enfant, il faut lui mettre les 2 règles (win et lose)
+     */
+    if (program.games[index].rules.length > 0) {
+      game_rules = program.games[index].rules.map((rule) => [rule?.exact ? "exactly " : "", rule?.length ?? 0, rule?.outcome === "win" ? "wins" : "loses"]);
+    } else if (parent_bool && parent!.rules.length > 0) {
+      game_rules = parent!.rules.map((rule) => [rule?.exact ? "exactly " : "", rule?.length ?? 0, rule?.outcome === "win" ? "wins" : "loses"]);
     }
 
     if (program.games[index].placement?.mode != null) {
@@ -125,6 +128,12 @@ export function generateRules(program: Program): string {
     } else if (parent_bool && parent!.lifetime != null) {
       lifetime = true;
       lifetime_nb = parent!.lifetime!.keepLast!;
+    }
+
+    if (program.games[index].swap != null) {
+      swap = program.games[index].swap;
+    } else if (parent_bool && parent!.swap != null) {
+      swap = parent!.swap;
     }
 
     rules += program.games[index].name;
@@ -142,17 +151,32 @@ export function generateRules(program: Program): string {
       rules += "Then, each player can place " + placement_then + " symbol(s) on empty cell(s) per turn.\n";
     }
 
-    rules += "The first player to line up " + exact + length + " of their symbols (horizontaly, vertically or diagonally) " + outcome + " the game.\n";
+    for (let i = 0; i < game_rules.length; i++) {
+      rules += "The first player to line up " + game_rules[i][0] + game_rules[i][1] + " of their symbols (horizontaly, vertically or diagonally) " + game_rules[i][2] + " the game.\n";
+    }
 
     if (gravity) {
       rules += "The pieces are affected by gravity, so if a piece is placed on a cell and there is no piece on the cell below it, it automatically falls down.\n";
+    }
+
+    if (wrap) {
+      if (wrap_type == "horizontal" || wrap_type == "both") {
+        rules += "The right and left sides are connected, so the column " + col + " is considered to be next to column 1. Lines of symbols can therefore straddle this border.\n";
+      }
+      if (wrap_type == "vertical" || wrap_type == "both") {
+        rules += "The top and bottom sides are connected, so the row " + row + " is considered to be next to row 1. Lines of symbols can therefore straddle this border.\n";
+      }
+    }
+
+    if (swap) {
+      rules += "After the first move, the second player can choose to exchange colors.\n";
     }
 
     if (lifetime) {
       rules += "Each player can have at most " + lifetime_nb + " symbols on the grid. When a player places one more than that, the oldest is removed from the grid.\n";
       rules += "The grid can never be filled so the game can't end in a draw.\n";
     } else {
-      rules += "If the grid is filled without either player managing to line up " + length + " symbols, the game is a draw.\n";
+      rules += "If the grid is filled without the win wondition being triggered, the game is a draw.\n";
     }
 
     rules += "\n\n";
