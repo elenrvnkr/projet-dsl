@@ -27,9 +27,6 @@ export function generateRules(program: Program): string {
   // Parce qu'on n'a pas mis dans la grammaire la définition des symboles
   let possible_symbols: string[] = ["X", "O", "Y", "Z"];
 
-  // TODO Remplacer par fonction récursive pour gérer le cas d'enfant d'enfant ?
-  // TODO Mettre dans un ordre bien les différentes règles
-
   for (let index = 0; index < program.games.length; index++) {
     let parent_bool: boolean = program.games[index].parent?.ref != null;
     let parent: Game | null = null;
@@ -47,7 +44,7 @@ export function generateRules(program: Program): string {
     let wrap_type: string = "";
 
     type Rule = [string, number, string, string[]];
-    let game_rules: Rule[] = [["", 0, "wins", ["horizontaly", "vertically", "diagonally"]]];
+    let game_rules: Rule[] = [];
 
     let lifetime: boolean = false;
     let lifetime_nb: number = 0;
@@ -168,6 +165,7 @@ export function generateRules(program: Program): string {
       swap = parent!.swap;
     }
 
+  // TODO Vérifier que toutes les règles sont dans un ordre logique
     rules += program.games[index].name;
     if (parent_bool) {
       rules += ", variant of " + parent!.name;
@@ -227,13 +225,11 @@ export function generateRules(program: Program): string {
     if (lifetime) {
       rules += "Each player can have at most " + lifetime_nb + " symbols on the grid. When a player places one more than that, the oldest is removed from the grid.\n";
       rules += "The grid can never be filled so the game can't end in a draw.\n";
-    } else {
+    } else if (game_rules.length > 0) {
       rules += "If the grid is filled without the win wondition being triggered, the game is a draw.\n";
     }
 
     rules += "\n\n";
-
-    // console.log(program.games[index]);
   }
 
   return rules.trimEnd();

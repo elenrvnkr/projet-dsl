@@ -2,8 +2,6 @@ Base
 
 2 players (X, O), play on a 3x3 (rows x columns) grid.
 Each turn, each player can place 1 symbol(s) on empty cell(s).
-The first player to line up 3 of their symbols (horizontaly, vertically, diagonally), wins the game.
-If the grid is filled without the win wondition being triggered, the game is a draw.
 
 
 TicTacToe, variant of Base
