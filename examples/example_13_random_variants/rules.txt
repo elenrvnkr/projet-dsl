@@ -3,6 +3,7 @@ HandicapTicTacToe
 2 players (X, O), play on a 3x4 (rows x columns) grid.
 Each turn, each player can place 1 symbol(s) on empty cell(s).
 The first player to line up 3 of their symbols (horizontaly, vertically, diagonally), wins the game.
+Player 2 starts in (2, 2).
 If the grid is filled without the win wondition being triggered, the game is a draw.
 
 
@@ -18,8 +19,8 @@ OrthogonalFour
 
 2 players (X, O), play on a 6x7 (rows x columns) grid.
 Each turn, each player can place 1 symbol(s) on empty cell(s).
-The first player to line up 4 of their symbols (horizontally, vertically), wins the game.
 The pieces are affected by gravity, so if a piece is placed on a cell and there is no piece on the cell below it, it automatically falls down.
+The first player to line up 4 of their symbols (horizontally, vertically), wins the game.
 If the grid is filled without the win wondition being triggered, the game is a draw.
 
 
@@ -27,8 +28,8 @@ DoubleDropFive
 
 2 players (X, O), play on a 7x9 (rows x columns) grid.
 Each turn, each player can place 2 symbol(s) on empty cell(s).
-The first player to line up 5 of their symbols (horizontaly, vertically, diagonally), wins the game.
 The pieces are affected by gravity, so if a piece is placed on a cell and there is no piece on the cell below it, it automatically falls down.
+The first player to line up 5 of their symbols (horizontaly, vertically, diagonally), wins the game.
 If the grid is filled without the win wondition being triggered, the game is a draw.
 
 
@@ -49,4 +50,6 @@ The first player to line up 3 of their symbols (horizontaly, vertically, diagona
 The right and left sides are connected, so the column 5 is considered to be next to column 1. Lines of symbols can therefore straddle this border.
 The top and bottom sides are connected, so the row 5 is considered to be next to row 1. Lines of symbols can therefore straddle this border.
 The following cell(s) are blocked (col x row, the numbering of rows start at the bottom) : (3, 3)
+Player 1 starts in (1, 1).
+Player 2 starts in (5, 5).
 If the grid is filled without the win wondition being triggered, the game is a draw.

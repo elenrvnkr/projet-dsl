@@ -52,7 +52,8 @@ export function generateRules(program: Program): string {
     let lifetime: boolean = false;
     let lifetime_nb: number = 0;
 
-    // TODO gérer start
+    type StartOptions = [number, Cell];
+    let start: StartOptions[] = [];
 
     let placement_where: string = "anywhere";
     let placement_first_turn: number = 1;
@@ -147,6 +148,12 @@ export function generateRules(program: Program): string {
       placement_where = program.games[index].placement?.mode!;
     }
 
+    if (program.games[index].start != null) {
+      start = program.games[index].start!.stones.map((stone) => [stone.owner, [stone.cell.col, stone.cell.row]]);
+    } else if (parent_bool && parent!.start != null) {
+      start = parent!.start!.stones.map((stone) => [stone.owner, [stone.cell.col, stone.cell.row]]);
+    }
+
     if (program.games[index].lifetime != null) {
       lifetime = true;
       lifetime_nb = program.games[index].lifetime!.keepLast;
@@ -207,6 +214,10 @@ export function generateRules(program: Program): string {
         rules += ", (" + blocked[i][0] + ", " + blocked[i][1] + ")";
       }
       rules += "\n";
+    }
+
+    for (let i = 0; i < start.length; i++) {
+      rules += "Player " + start[i][0] + " starts in (" + start[i][1][0] + ", " + start[i][1][1] + ").\n";
     }
 
     if (swap) {
