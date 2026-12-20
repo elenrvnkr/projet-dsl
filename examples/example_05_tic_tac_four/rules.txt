@@ -2,5 +2,5 @@ TicTacFour
 
 4 players (X, O, Y, Z), play on a 5x5 (rows x columns) grid.
 Each turn, each player can place 1 symbol(s) on empty cell(s).
-The first player to line up 3 of their symbols (horizontaly, vertically or diagonally) wins the game.
+The first player to line up 3 of their symbols (horizontaly, vertically, diagonally), wins the game.
 If the grid is filled without the win wondition being triggered, the game is a draw.

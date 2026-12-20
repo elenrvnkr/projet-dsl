@@ -40,22 +40,21 @@ export function generateRules(program: Program): string {
     let nb_players: number = 2;
     let col: string = "3";
     let row: string = "3";
-    // TODO gérer blocked
+    type Cell = [number, number];
+    let blocked: Cell[] = [];
 
     let wrap: boolean = false;
     let wrap_type: string = "";
 
-    type Rule = [string, number, string];
-    let game_rules: Rule[] = [["", 0, "wins"]];
-
-    // TODO changer en string pour gérer anywhere / gravity / adjacent
-    let gravity: boolean = false;
+    type Rule = [string, number, string, string[]];
+    let game_rules: Rule[] = [["", 0, "wins", ["horizontaly", "vertically", "diagonally"]]];
 
     let lifetime: boolean = false;
     let lifetime_nb: number = 0;
 
     // TODO gérer start
-    
+
+    let placement_where: string = "anywhere";
     let placement_first_turn: number = 1;
     let placement_then: number = 1;
 
@@ -99,27 +98,53 @@ export function generateRules(program: Program): string {
       wrap_type = parent!.board?.wrap!;
     }
 
+    if (program.games[index].board != null && program.games[index].board!.cells.length > 0) {
+      blocked = program.games[index].board!.cells.map((cell) => [cell.col, cell.row]);
+    } else if (parent_bool && parent!.board != null && parent!.board?.cells.length > 0) {
+      blocked = parent!.board!.cells.map((cell) => [cell.col, cell.row]);
+    }
+
     if (program.games[index].placement?.firstTurn != null) {
       placement_first_turn = program.games[index].placement?.firstTurn!;
-      placement_then = program.games[index].placement?.nextTurn!;
+      if (program.games[index].placement?.nextTurn != null) {
+        placement_then = program.games[index].placement?.nextTurn!;
+      } else {
+        placement_then = placement_first_turn;
+      }
     } else if (parent_bool && parent!.placement?.firstTurn != null) {
       placement_first_turn = parent!.placement?.firstTurn!;
-      placement_then = parent!.placement?.nextTurn!;
+      if (parent!.placement?.nextTurn != null) {
+        placement_then = parent!.placement?.nextTurn!;
+      } else {
+        placement_then = placement_first_turn;
+      }
     }
 
     /* WARNING : je suis partie du principe que si l'enfant a des règles, elles overrident complètement celles du parent
      * Par exemple si le parent a une win condition et qu'on veut rajouter une lose condition à l'enfant, il faut lui mettre les 2 règles (win et lose)
      */
+    let dirs_default = ["horizontaly", "vertically", "diagonally"];
+    let dirs = { horizontal: "horizontally", vertical: "vertically", diagonal: "diagonally", antidiagonal: "antidiagonally" };
     if (program.games[index].rules.length > 0) {
-      game_rules = program.games[index].rules.map((rule) => [rule?.exact ? "exactly " : "", rule?.length ?? 0, rule?.outcome === "win" ? "wins" : "loses"]);
+      game_rules = program.games[index].rules.map((rule) => [
+        rule?.exact ? "exactly " : "",
+        rule?.length ?? 0,
+        rule?.outcome === "win" ? "wins" : "loses",
+        rule?.dirs.length != 0 ? rule?.dirs.map((dir) => dirs[dir]) : dirs_default,
+      ]);
     } else if (parent_bool && parent!.rules.length > 0) {
-      game_rules = parent!.rules.map((rule) => [rule?.exact ? "exactly " : "", rule?.length ?? 0, rule?.outcome === "win" ? "wins" : "loses"]);
+      game_rules = parent!.rules.map((rule) => [
+        rule?.exact ? "exactly " : "",
+        rule?.length ?? 0,
+        rule?.outcome === "win" ? "wins" : "loses",
+        rule?.dirs.length != 0 ? rule?.dirs.map((dir) => dirs[dir]) : dirs_default,
+      ]);
     }
 
     if (program.games[index].placement?.mode != null) {
-      gravity = program.games[index].placement?.mode == "gravity";
+      placement_where = program.games[index].placement?.mode!;
     } else if (parent_bool && parent!.placement?.mode != null) {
-      gravity = parent!.placement?.mode == "gravity";
+      placement_where = program.games[index].placement?.mode!;
     }
 
     if (program.games[index].lifetime != null) {
@@ -151,12 +176,20 @@ export function generateRules(program: Program): string {
       rules += "Then, each player can place " + placement_then + " symbol(s) on empty cell(s) per turn.\n";
     }
 
-    for (let i = 0; i < game_rules.length; i++) {
-      rules += "The first player to line up " + game_rules[i][0] + game_rules[i][1] + " of their symbols (horizontaly, vertically or diagonally) " + game_rules[i][2] + " the game.\n";
+    if (placement_where == "gravity") {
+      rules += "The pieces are affected by gravity, so if a piece is placed on a cell and there is no piece on the cell below it, it automatically falls down.\n";
+    }
+    // TODO vérifier et préciser si c'est à côté de ses propres pions ou n'importe
+    else if (placement_where == "adjacent") {
+      rules += "Each symbol must be placed next to an already existing symbol on the grid.\n";
     }
 
-    if (gravity) {
-      rules += "The pieces are affected by gravity, so if a piece is placed on a cell and there is no piece on the cell below it, it automatically falls down.\n";
+    for (let i = 0; i < game_rules.length; i++) {
+      rules += "The first player to line up " + game_rules[i][0] + game_rules[i][1] + " of their symbols (" + game_rules[i][3][0];
+      for (let j = 1; j < game_rules[i][3].length; j++) {
+        rules += ", " + game_rules[i][3][j];
+      }
+      rules += "), " + game_rules[i][2] + " the game.\n";
     }
 
     if (wrap) {
@@ -166,6 +199,14 @@ export function generateRules(program: Program): string {
       if (wrap_type == "vertical" || wrap_type == "both") {
         rules += "The top and bottom sides are connected, so the row " + row + " is considered to be next to row 1. Lines of symbols can therefore straddle this border.\n";
       }
+    }
+
+    if (blocked.length > 0) {
+      rules += "The following cell(s) are blocked (col x row, the numbering of rows start at the bottom) : (" + blocked[0][0] + ", " + blocked[0][1] + ")";
+      for (let i = 1; i < blocked.length; i++) {
+        rules += ", (" + blocked[i][0] + ", " + blocked[i][1] + ")";
+      }
+      rules += "\n";
     }
 
     if (swap) {
