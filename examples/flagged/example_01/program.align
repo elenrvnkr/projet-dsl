@@ -1,4 +1,4 @@
-// error: line 4
+// error: A game needs at least two players.
 
 game TicTacToe {
     players 0

@@ -1,4 +1,4 @@
-// error: line 7
+// error: A win condition cannot contradict a lose condition.
 
 game TicTacToe {
     players 2

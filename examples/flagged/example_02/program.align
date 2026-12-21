@@ -1,4 +1,4 @@
-// error: line 5
+// error: A win condition needs to have a length less than or equal to the board size.
 
 game Bad {
     board square 3

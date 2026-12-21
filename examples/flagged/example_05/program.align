@@ -1,4 +1,4 @@
-// error: line 5
+// error: A game cannot have both a vertical wrap and a gravity placement mode.
 
 game Bad {
     board rect 7 by 6 wrap vertical

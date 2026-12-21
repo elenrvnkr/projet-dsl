@@ -13,8 +13,17 @@ async function assertModelNoErrors(modelText: string): Promise<Program> {
   const doc = await parseDocument(services, modelText);
   await services.shared.workspace.DocumentBuilder.build([doc], { validation: true });
   const model = doc.parseResult.value as Program;
-  expect(model.$document?.diagnostics?.length).toBe(0);
+  // only errors count: a program with warnings is still accepted
+  expect((doc.diagnostics ?? []).filter((d) => d.severity === 1)).toEqual([]);
   return model;
+}
+
+/* Every diagnostic of a program, as `error: message` or `warning: message`. */
+async function diagnosticsOf(modelText: string): Promise<string[]> {
+  const services = createAlignServices(EmptyFileSystem).Align;
+  const doc = await parseDocument(services, modelText);
+  await services.shared.workspace.DocumentBuilder.build([doc], { validation: true });
+  return (doc.diagnostics ?? []).map((d) => `${d.severity === 1 ? "error" : "warning"}: ${d.message}`);
 }
 
 /** Returns the lines where an error is reported. */
@@ -35,7 +44,7 @@ const valid = listExamples();
 const invalid = listExamples("invalid");
 const flagged = listExamples("flagged");
 
-/** Number of cells a game can use: the board area minus the blocked cells. */
+/* Number of cells a game can use: the board area minus the blocked cells. */
 function playableCells(game: Game): number {
   const board = game.board!;
   const shape = board.shape;
@@ -59,9 +68,12 @@ describe("Test illegal programs", () => {
 });
 
 describe("Test flagged programs", () => {
-  // not games, and yet the grammar accepts them: a validator will have to reject them
+  // the grammar accepts them, but the validator reports them: the first line of the program is the
+  // the first line of an invalid program is `// error: line n` or `// warning: line n`
   test.each(flagged)("flagged/%s", async (dir) => {
-    await assertModelNoErrors(read("flagged", dir, "program.align"));
+    const text = read("flagged", dir, "program.align");
+    const expected = text.match(/^\/\/ (.*)/)![1];
+    expect(await diagnosticsOf(text)).toContain(expected);
   });
 });
 
@@ -139,7 +151,7 @@ describe("Test the AST", () => {
   });
 });
 
-/** Autre example du dépôt de Mathieu Acher */
+/* Autre example du dépôt de Mathieu Acher */
 // describe('Test the AST', () => {
 //     test('Blitz chess, written in the test', async () => {
 //         const game = await assertModelNoErrors(`

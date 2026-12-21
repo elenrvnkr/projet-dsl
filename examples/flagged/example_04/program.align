@@ -1,4 +1,4 @@
-// error: line 6
+// error: A win condition needs to have a length less than or equal to the lifetime keepLast value.
 
 game Bad {
     board square 3
