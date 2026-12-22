@@ -1,8 +1,6 @@
-import type {Program} from 'align-language';
-import {  expandToString, joinToNode, toString } from 'langium/generate';
+import type {Game, Program} from 'align-language';
+import {  expandToString } from 'langium/generate';
 import * as fs from 'node:fs';
-import * as path from 'node:path';
-import { extractDestinationAndName } from './util.js';
 
 export function generateHtml(program: Program): string {
 // packages/cli/web/game.js, lu à partir de packages/cli/out/ (le code compilé)

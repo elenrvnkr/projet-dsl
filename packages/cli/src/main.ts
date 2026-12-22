@@ -1,6 +1,5 @@
 import type { Program } from 'align-language';
 import { createAlignServices, AlignLanguageMetaData } from 'align-language';
-import chalk from 'chalk';
 import { Command } from 'commander';
 import { extractAstNode } from './util.js';
 import { generateHtml, /*generateJavaScript */} from './generator.js';
