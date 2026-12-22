@@ -1,25 +1,45 @@
-import { Game, type Program } from "align-language";
-import { expandToNode, joinToNode, toString } from "langium/generate";
-import * as fs from "node:fs";
-import * as path from "node:path";
-import { extractDestinationAndName } from "./util.js";
+import type {Program} from 'align-language';
+import {  expandToString, joinToNode, toString } from 'langium/generate';
+import * as fs from 'node:fs';
+import * as path from 'node:path';
+import { extractDestinationAndName } from './util.js';
 
-export function generateJavaScript(model: Program, filePath: string, destination: string | undefined): string {
-  const data = extractDestinationAndName(filePath, destination);
-  const generatedFilePath = `${path.join(data.destination, data.name)}.js`;
-
-  const fileNode = expandToNode`
-        "use strict";
-
-        ${joinToNode(model.games, (Game) => `console.log('Hello, ${Game.name}!');`, { appendNewLineIfNotEmpty: true })}
-    `.appendNewLineIfNotEmpty();
-
-  if (!fs.existsSync(data.destination)) {
-    fs.mkdirSync(data.destination, { recursive: true });
-  }
-  fs.writeFileSync(generatedFilePath, toString(fileNode));
-  return generatedFilePath;
+export function generateHtml(program: Program): string {
+// packages/cli/web/game.js, lu à partir de packages/cli/out/ (le code compilé)
+    const logic = fs.readFileSync(new URL('../web/game.js', import.meta.url), 'utf-8');
+    //TODO :
+    return expandToString`
+        <!DOCTYPE html>
+        <html lang="en"><head><meta charset="utf-8"><title>${program.games[1].name}</title></head>
+        <body><h1>${program.games[1].name}</h1>
+        <div id="board">
+            ${program.games[1].board}
+        </div>
+        <p id="status"></p>
+        <script>
+        const GAME = ${JSON.stringify({ name: program.games[1].name /* , … */ })};
+        ${logic}
+        </script>
+        </body></html>
+        `;
 }
+
+// export function generateJavaScript(model: Program, filePath: string, destination: string | undefined): string {
+//     const data = extractDestinationAndName(filePath, destination);
+//     const generatedFilePath = `${path.join(data.destination, data.name)}.js`;
+//
+//     const fileNode = expandToNode`
+//         "use strict";
+//
+//         ${joinToNode(model.games, Game => `console.log('Hello, ${Game.name}!');`, { appendNewLineIfNotEmpty: true })}
+//     `.appendNewLineIfNotEmpty();
+//
+//     if (!fs.existsSync(data.destination)) {
+//         fs.mkdirSync(data.destination, { recursive: true });
+//     }
+//     fs.writeFileSync(generatedFilePath, toString(fileNode));
+//     return generatedFilePath;
+// }
 
 export function generateRules(program: Program): string {
   let rules: string = "";
