@@ -12,7 +12,8 @@
         "langium:generate": "npm run --workspace packages/language langium:generate",
         "langium:watch": "npm run --workspace packages/language langium:watch",
         "test": "npm run --workspace packages/language test",
-        "check": "npm run langium:generate && npm run build && npm test",
+        "check": "npm run langium:generate && npm run build && npm test && npm run rules && npm run pages",
+        "pages": "node packages/cli/bin/cli.js generate examples/example_01_tic_tac_toe/program.align && node packages/cli/bin/cli.js generate examples/example_03_connect_four/program.align && node packages/cli/bin/cli.js generate examples/example_06_tic_tac_toe_ephemere/program.align && node packages/cli/bin/cli.js generate examples/example_09_squava/program.align && node packages/cli/bin/cli.js generate examples/example_10_cylindric_connect_four/program.align && node packages/cli/bin/cli.js generate examples/example_02_tic_tac_toe_misere/program.align && node packages/cli/bin/cli.js generate examples/example_04_tic_tac_mo/program.align",
         "rules": "for d in examples/example_*/; do\n node packages/cli/bin/cli.js rules ${d}program.align > ${d}rules.txt\n done"
     },
     "devDependencies": {

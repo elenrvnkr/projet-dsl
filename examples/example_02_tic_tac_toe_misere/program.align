@@ -1,6 +1,6 @@
 // Tic-Tac-Toe Misere
 
-game TicTacToe {
+game TicTacToeMisere {
     players 2
     board square 3
     placement anywhere

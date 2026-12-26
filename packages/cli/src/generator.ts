@@ -1,26 +1,68 @@
 import type {Game, Program} from 'align-language';
-import {  expandToString } from 'langium/generate';
 import * as fs from 'node:fs';
 
-export function generateHtml(program: Program): string {
-// packages/cli/web/game.js, lu à partir de packages/cli/out/ (le code compilé)
-    const logic = fs.readFileSync(new URL('../web/game.js', import.meta.url), 'utf-8');
-    //TODO :
-    return expandToString`
-        <!DOCTYPE html>
-        <html lang="en"><head><meta charset="utf-8"><title>${program.games[1].name}</title></head>
-        <body><h1>${program.games[1].name}</h1>
-        <div id="board">
-            ${program.games[1].board}
-        </div>
-        <p id="status"></p>
-        <script>
-        const GAME = ${JSON.stringify({ name: program.games[1].name /* , … */ })};
-        ${logic}
-        </script>
-        </body></html>
-        `;
+
+// Applique l'héritage : une clause réécrite par l'enfant remplace celle du parent
+function resolve(game: Game, seen: Set<Game> = new Set()) {
+    if (seen.has(game)) throw new Error(`${game.name} : héritage circulaire.`);
+    seen.add(game);
+    const parent: Partial<Game> = game.parent?.ref ? resolve(game.parent.ref, seen) : {};
+    return {
+        name: game.name,
+        players: game.players ?? parent.players,
+        board: game.board ?? parent.board,
+        placement: game.placement ?? parent.placement,
+        start: game.start ?? parent.start,
+        lifetime: game.lifetime ?? parent.lifetime,
+        swap: game.swap || parent.swap === true,
+        rules: game.rules.length > 0 ? game.rules : parent.rules ?? []
+    };
 }
+
+// Les données d'un jeu pour web/game.js
+function gameData(game: Game) {
+    const { name, players = 2, board, placement, start, lifetime, swap, rules } = resolve(game);
+    const shape = board?.shape;
+    const width = !shape ? 3 : shape.$type === 'SquareShape' ? shape.size : shape.width;
+    const height = !shape ? 3 : shape.$type === 'SquareShape' ? shape.size : shape.height;
+    const data = {
+        name, players, width, height, swap,
+        wrap: board?.wrap,
+        blocked: (board?.cells ?? []).map(c => `${c.col},${c.row}`),
+        mode: placement?.mode ?? 'anywhere',
+        first: placement?.firstTurn ?? 1,
+        next: placement?.nextTurn ?? placement?.firstTurn ?? 1,
+        start: (start?.stones ?? []).map(s => ({ owner: s.owner, col: s.cell.col, row: s.cell.row })),
+        keepLast: lifetime?.keepLast,
+        rules: rules.map(r => ({
+            outcome: r.outcome, length: r.length, exact: r.exact,
+            dirs: r.dirs.length > 0 ? r.dirs : ['horizontal', 'vertical', 'diagonal', 'antidiagonal']
+        }))
+    };
+    return data;
+}
+
+export function generateHtml(game: Game): string {
+    // packages/cli/web/game.js, lu à partir de packages/cli/out/ (le code compilé)
+    const logic = fs.readFileSync(new URL('../web/game.js', import.meta.url), 'utf-8');
+    const style = fs.readFileSync(new URL('../web/game.css', import.meta.url), 'utf-8');
+    const data = gameData(game);
+    return [
+        '<!DOCTYPE html>',
+        `<html lang="fr"><head><meta charset="utf-8"><title>${data.name}</title>`,
+        `<style>:root { --width: ${data.width}; }\n${style}</style></head>`,
+        `<body><h1>${data.name}</h1>`,
+        '<p id="status"></p>',
+        '<div id="board"></div>',
+        `<p>${data.swap ? '<button id="swap" hidden>Joueur 2 : échanger les camps</button> ' : ''}<button id="restart">Recommencer</button></p>`,
+        '<script>',
+        `const GAME = ${JSON.stringify(data)};`,
+        logic,
+        '</script>',
+        '</body></html>'
+    ].join('\n');
+}
+
 
 // export function generateJavaScript(model: Program, filePath: string, destination: string | undefined): string {
 //     const data = extractDestinationAndName(filePath, destination);

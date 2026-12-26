@@ -13,23 +13,22 @@ const __dirname = url.fileURLToPath(new URL('.', import.meta.url));
 const packagePath = path.resolve(__dirname, "..", "package.json");
 const packageContent = await fs.readFile(packagePath, "utf-8");
 
-export const generateAction = async (fileName: string, opts: GenerateOptions): Promise<void> => {
+export const generateAction = async (fileName: string): Promise<void> => {
     const services = createAlignServices(NodeFileSystem).Align;
     const model = await extractAstNode<Program>(fileName, services);
     await fs.mkdir('generated', { recursive: true });
-    await fs.writeFile(`generated/${model.games[1].name}.html`, generateHtml(model));
-    //const generatedFilePath = generateJavaScript(model, fileName, opts.destination);
-    //console.log(chalk.green(`JavaScript code generated successfully: ${generatedFilePath}`));
+    let pages = 0;
+    for (const game of model.games) { // une page par jeu du fichier
+        await fs.writeFile(`generated/${game.name}.html`, generateHtml(game));
+        console.log(`generated/${game.name}.html`);
+        pages++;
+    }
 };
 
 export const generateActionAst = async (fileName: string): Promise<void> => {
   const services = createAlignServices(NodeFileSystem).Align;
   const model = await extractAstNode<Program>(fileName, services);
   console.log(services.serializer.JsonSerializer.serialize(model, { space: 2 }));
-};
-
-export type GenerateOptions = {
-  destination?: string;
 };
 
 export const rulesAction = async (fileName: string): Promise<void> => {
@@ -47,8 +46,7 @@ export default function (): void {
   program
     .command("generate")
     .argument("<file>", `source file (possible file extensions: ${fileExtensions})`)
-    .option("-d, --destination <dir>", "destination directory of generating")
-    .description('generates JavaScript code that prints "Hello, {name}!" for each greeting in a source file')
+    .description('generates a playable HTML page for each game in the source file')
     .action(generateAction);
 
   program

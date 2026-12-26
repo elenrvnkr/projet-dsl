@@ -1,4 +1,4 @@
-TicTacToe
+TicTacToeMisere
 
 2 players (X, O), play on a 3x3 (rows x columns) grid.
 Each turn, each player can place 1 symbol(s) on empty cell(s).
