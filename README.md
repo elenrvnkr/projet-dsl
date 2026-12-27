@@ -97,8 +97,9 @@ npm run check
 | Page dans `generated/` | Programme | Variante |
 |---|---|---|
 | `TicTacToe.html` | `example_01_tic_tac_toe` | 3x3, trois alignés |
+| `TicTacToeMisere.html` | `example_02_tic_tac_toe_misere` | 3x3, ne doit pas en aligner 3 |
 | `ConnectFour.html` | `example_03_connect_four` | 7x6 avec gravité |
+| `TicTacMo.html` | `example_04_tic_tac_mo` | 5x3, 3 joueurs |
 | `TicTacToeEphemere.html` | `example_06_tic_tac_toe_ephemere` | 3 pions gardés par joueur |
 | `Squava.html` | `example_09_squava` | 4 gagnent, 3 perdent, échange |
 | `CylindricFour.html` | `example_10_cylindric_connect_four` | bords gauche et droit reliés |
-| `TicTacToeMisere.html` | `example_02_tic_tac_toe_misere` | 3x3, ne doit pas en aligner 3 |
