@@ -2,7 +2,7 @@ Squava
 
 2 players (X, O), play on a 5x5 (rows x columns) grid.
 Each turn, each player can place 1 symbol(s) on empty cell(s).
-The first player to line up 4 of their symbols (horizontaly, vertically, diagonally), wins the game.
-The first player to line up 3 of their symbols (horizontaly, vertically, diagonally), loses the game.
+The first player to line up 4 of their symbols (direction(s) possible : horizontaly, vertically, diagonally, antidiagonally), wins the game.
+The first player to line up 3 of their symbols (direction(s) possible : horizontaly, vertically, diagonally, antidiagonally), loses the game.
 After the first move, the second player can choose to exchange colors.
 If the grid is filled without the win wondition being triggered, the game is a draw.

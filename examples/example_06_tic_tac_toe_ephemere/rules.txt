@@ -2,6 +2,6 @@ TicTacToeEphemere
 
 2 players (X, O), play on a 3x3 (rows x columns) grid.
 Each turn, each player can place 1 symbol(s) on empty cell(s).
-The first player to line up 3 of their symbols (horizontaly, vertically, diagonally), wins the game.
+The first player to line up 3 of their symbols (direction(s) possible : horizontaly, vertically, diagonally, antidiagonally), wins the game.
 Each player can have at most 3 symbols on the grid. When a player places one more than that, the oldest is removed from the grid.
 The grid can never be filled so the game can't end in a draw.

@@ -178,10 +178,7 @@ export function generateRules(program: Program): string {
       }
     }
 
-    /* WARNING : je suis partie du principe que si l'enfant a des règles, elles overrident complètement celles du parent
-     * Par exemple si le parent a une win condition et qu'on veut rajouter une lose condition à l'enfant, il faut lui mettre les 2 règles (win et lose)
-     */
-    let dirs_default = ["horizontaly", "vertically", "diagonally"];
+    let dirs_default = ["horizontaly", "vertically", "diagonally", "antidiagonally"];
     let dirs = { horizontal: "horizontally", vertical: "vertically", diagonal: "diagonally", antidiagonal: "antidiagonally" };
     if (program.games[index].rules.length > 0) {
       game_rules = program.games[index].rules.map((rule) => [
@@ -225,7 +222,6 @@ export function generateRules(program: Program): string {
       swap = parent!.swap;
     }
 
-  // TODO Vérifier que toutes les règles sont dans un ordre logique
     rules += program.games[index].name;
     if (parent_bool) {
       rules += ", variant of " + parent!.name;
@@ -244,13 +240,12 @@ export function generateRules(program: Program): string {
     if (placement_where == "gravity") {
       rules += "The pieces are affected by gravity, so if a piece is placed on a cell and there is no piece on the cell below it, it automatically falls down.\n";
     }
-    // TODO vérifier et préciser si c'est à côté de ses propres pions ou n'importe
     else if (placement_where == "adjacent") {
       rules += "Each symbol must be placed next to an already existing symbol on the grid.\n";
     }
 
     for (let i = 0; i < game_rules.length; i++) {
-      rules += "The first player to line up " + game_rules[i][0] + game_rules[i][1] + " of their symbols (" + game_rules[i][3][0];
+      rules += "The first player to line up " + game_rules[i][0] + game_rules[i][1] + " of their symbols (direction(s) possible : " + game_rules[i][3][0];
       for (let j = 1; j < game_rules[i][3].length; j++) {
         rules += ", " + game_rules[i][3][j];
       }
